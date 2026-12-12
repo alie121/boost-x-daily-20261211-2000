@@ -25,9 +25,17 @@ const parsed = JSON.parse(postsBytes.toString("utf8"));
 if (!parsed || !Array.isArray(parsed.posts)) {
   throw new Error("POSTS.json must hold an object with a posts array");
 }
+if (parsed.posts.length < 1 || parsed.posts.length > 4) {
+  throw new Error("POSTS.json must name 1 to 4 posts");
+}
 for (const entry of parsed.posts) {
-  if (typeof entry !== "string" || !entry.startsWith("https://")) {
-    throw new Error("every entry in POSTS.json must be an https URL");
+  if (
+    typeof entry !== "string" ||
+    !/^https:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/\w+\/status\/\d+$/.test(
+      entry,
+    )
+  ) {
+    throw new Error("every entry in POSTS.json must be an X status URL");
   }
 }
 
